@@ -1,6 +1,6 @@
-package edu.CVModeloVC.datos;
+package edu.CVModeloVC.datos.perfil;
 
-/** Datos del alumno que se muestran en el CV. */
+/** Datos personales del alumno para la gestión de su perfil. */
 public record AlumnoDatos(
         String nombre,
         String apellidos,

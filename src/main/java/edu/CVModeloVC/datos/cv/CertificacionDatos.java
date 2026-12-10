@@ -1,4 +1,4 @@
-package edu.CVModeloVC.datos;
+package edu.CVModeloVC.datos.cv;
 
 import java.time.LocalDate;
 

@@ -1,4 +1,4 @@
-package edu.CVModeloVC.datos;
+package edu.CVModeloVC.datos.cv;
 
 /** Datos de un idioma preparados para mostrarse en el CV. */
 public record IdiomaDatos(

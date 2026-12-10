@@ -1,4 +1,4 @@
-package edu.CVModeloVC.datos;
+package edu.CVModeloVC.datos.cv;
 
 /** Datos de experiencia preparados para mostrarse en el CV. */
 public record ExperienciaDatos(

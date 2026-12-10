@@ -38,3 +38,16 @@ Orden sugerido:
 8. Probar todos los flujos y preparar una demostración antes de la fecha límite.
 
 Al implementar, respeta las entidades y los repositories ya existentes, revisa los archivos actuales antes de modificarlos y compila después de cada bloque.
+
+Plan de trabajo y fechas máximas:
+- 11 de diciembre: configurar MySQL y comprobar que la aplicación arranca y conecta con la base de datos.
+- 13 de diciembre: crear el servicio y controlador para consultar el CV y convertir las entidades a los DTOs de `datos.cv`.
+- 14 de diciembre: completar `templates/CV/cv.html` y mostrar datos reales del alumno.
+- 15 de diciembre: implementar el inicio de sesión; guardar contraseñas con hash y asociar la sesión al alumno correcto.
+- 17 de diciembre: completar el flujo de edición de experiencia, guardado en MySQL y comprobación de que solo el alumno propietario puede editarla.
+- 18 de diciembre: aplicar el flujo probado a formación, habilidades, idiomas y certificaciones.
+- 19 de diciembre: preparar la vista imprimible y la descarga en PDF.
+- 20 de diciembre: probar los flujos principales, corregir errores y preparar la demostración.
+
+Margen:
+- Del 21 al 23 de diciembre: reservar para imprevistos, correcciones finales y preparación de la entrega. El objetivo es tener el trabajo principal terminado el 20 de diciembre.
