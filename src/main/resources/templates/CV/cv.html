@@ -1,10 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" dir="ltr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Currículum Vitae del alumno">
+    <title>Mi Currículum Vitae</title>
 </head>
 <body>
+<header>
+    <h1>Bienvenido</h1>
+    <p>Mi Currículum Vitae</p>
+</header>
 
+<main id="cv-principal">
+    <p>CV de prueba actual.</p>
+
+    <section id="cv-habilidades">
+        <h2>Habilidades técnicas</h2>
+        <details>
+            <summary>Añadir habilidad</summary>
+            <form>
+                <label for="habilidad-nombre">Nombre:</label>
+                <input id="habilidad-nombre" name="habilidad-nombre" type="text" maxlength="100" required>
+
+                <label for="habilidad-descripcion">Descripción:</label>
+                <textarea id="habilidad-descripcion" name="habilidad-descripcion"></textarea>
+
+                <input id="habilidad-destacada" name="habilidad-destacada" type="checkbox" value="true">
+                <label for="habilidad-destacada">Habilidad destacada</label>
+
+                <button type="button">Guardar</button>
+            </form>
+        </details>
+    </section>
+    <hr>
+
+    <section id="cv-experiencia">
+        <h2>Experiencia</h2>
+        <details>
+            <summary>Añadir experiencia</summary>
+            <form>
+                <label for="experiencia-puesto">Puesto:</label>
+                <input id="experiencia-puesto" name="experiencia-puesto" type="text" maxlength="100" required>
+
+                <label for="experiencia-empresa">Empresa:</label>
+                <input id="experiencia-empresa" name="experiencia-empresa" type="text" maxlength="100" required>
+
+                <label for="experiencia-periodo">Periodo:</label>
+                <input id="experiencia-periodo" name="experiencia-periodo" type="text" maxlength="50" required>
+
+                <label for="experiencia-descripcion">Descripción:</label>
+                <textarea id="experiencia-descripcion" name="experiencia-descripcion"></textarea>
+
+                <button type="button">Guardar</button>
+            </form>
+        </details>
+    </section>
+    <hr>
+
+    <section id="cv-formacion">
+        <h2>Formación</h2>
+        <details>
+            <summary>Añadir formación</summary>
+            <form>
+                <label for="formacion-titulo">Título:</label>
+                <input id="formacion-titulo" name="formacion-titulo" type="text" maxlength="150" required>
+
+                <label for="formacion-centro">Centro:</label>
+                <input id="formacion-centro" name="formacion-centro" type="text" maxlength="150" required>
+
+                <label for="formacion-periodo">Periodo:</label>
+                <input id="formacion-periodo" name="formacion-periodo" type="text" maxlength="50" required>
+
+                <input id="formacion-en-curso" name="formacion-en-curso" type="checkbox" value="true">
+                <label for="formacion-en-curso">Formación en curso</label>
+
+                <button type="button">Guardar</button>
+            </form>
+        </details>
+    </section>
+    <hr>
+
+    <section id="cv-certificaciones">
+        <h2>Certificaciones</h2>
+        <details>
+            <summary>Añadir certificación</summary>
+            <form>
+                <label for="certificacion-titulo">Título:</label>
+                <input id="certificacion-titulo" name="certificacion-titulo" type="text" maxlength="150" required>
+
+                <label for="certificacion-emision">Entidad emisora:</label>
+                <input id="certificacion-emision" name="certificacion-emision" type="text" maxlength="150" required>
+
+                <label for="certificacion-fecha">Fecha de obtención:</label>
+                <input id="certificacion-fecha" name="certificacion-fecha" type="date" required>
+
+                <button type="button">Guardar</button>
+            </form>
+        </details>
+    </section>
+    <hr>
+
+    <section id="cv-idiomas">
+        <h2>Idiomas</h2>
+        <details>
+            <summary>Añadir idioma</summary>
+            <form>
+                <label for="idioma-nombre">Idioma:</label>
+                <input id="idioma-nombre" name="idioma-nombre" type="text" maxlength="50" required>
+
+                <label for="idioma-nivel">Nivel:</label>
+                <select id="idioma-nivel" name="idioma-nivel" required>
+                    <option value="">Selecciona un nivel</option>
+                    <option value="A1/A2">A1 / A2</option>
+                    <option value="B1/B2">B1 / B2</option>
+                    <option value="C1/C2">C1 / C2</option>
+                </select>
+
+                <button type="button">Guardar</button>
+            </form>
+        </details>
+    </section>
+</main>
+
+<footer>
+    <p>Fin del currículum</p>
+</footer>
 </body>
 </html>

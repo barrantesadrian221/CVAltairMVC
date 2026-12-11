@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 
 
 /**
- * Representa formación en la aplicación.
- * @author ABR
+ * Estudio o formación académica perteneciente a un alumno.
+ * Su inclusión y orden en el CV se guardan por separado en CvFormacion.
  */
 @Entity
 
@@ -57,7 +57,7 @@ public class Formacion {
 
     /**
      * Obtiene identificador formación de formación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdFormacion() {
         return idFormacion;
@@ -73,7 +73,7 @@ public class Formacion {
 
     /**
      * Obtiene titulo de formación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getTitulo() {
         return titulo;
@@ -89,7 +89,7 @@ public class Formacion {
 
     /**
      * Obtiene centro de formación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getCentro() {
         return centro;
@@ -105,7 +105,7 @@ public class Formacion {
 
     /**
      * Obtiene periodo de formación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getPeriodo() {
         return periodo;
@@ -121,7 +121,7 @@ public class Formacion {
 
     /**
      * Obtiene en curso de formación.
-     * @return true si se cumple la condición comprobada; false en caso contrario.
+     * @return
      */
     public boolean isEnCurso() {
         return enCurso;
@@ -137,7 +137,7 @@ public class Formacion {
 
     /**
      * Obtiene alumno de formación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Alumno getAlumno() {
         return alumno;

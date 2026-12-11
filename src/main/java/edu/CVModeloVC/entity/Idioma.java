@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 
 
 /**
- * @author ABR
- *  Representa idioma en la aplicación.
+ * Idioma y nivel de dominio registrados para un alumno.
+ * La entidad CvIdioma controla su inclusión y posición en el currículum.
  */
 @Entity
 
@@ -47,7 +47,7 @@ public class Idioma {
 
     /**
      * Obtiene identificador idioma de idioma.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdIdioma() {
         return idIdioma;
@@ -63,7 +63,7 @@ public class Idioma {
 
     /**
      * Obtiene nombre de idioma.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getNombre() {
         return nombre;
@@ -79,7 +79,7 @@ public class Idioma {
 
     /**
      * Obtiene nivel de idioma.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getNivel() {
         return nivel;
@@ -95,7 +95,7 @@ public class Idioma {
 
     /**
      * Obtiene alumno de idioma.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Alumno getAlumno() {
         return alumno;

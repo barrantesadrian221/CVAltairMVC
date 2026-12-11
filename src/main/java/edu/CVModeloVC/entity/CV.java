@@ -5,9 +5,10 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Representa currículum en la aplicación.
- *
- * @author ABR
+/**
+ * Entidad que agrupa las secciones elegidas para el currículum de un alumno.
+ * Las tablas CvExperiencia, CvFormacion y equivalentes determinan qué registros
+ * aparecen en el CV y en qué posición.
  */
 @Entity
 @Table(name = "cvs", uniqueConstraints = {
@@ -42,7 +43,7 @@ public class CV {
 
     /**
      * Obtiene identificador CV de currículum.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdCV() {
         return idCV;
@@ -58,7 +59,7 @@ public class CV {
 
     /**
      * Obtiene alumno de currículum.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Alumno getAlumno() {
         return alumno;
@@ -74,7 +75,7 @@ public class CV {
 
     /**
      * Obtiene experiencias de currículum.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<CvExperiencia> getExperiencias() {
         return experiencias;
@@ -90,7 +91,7 @@ public class CV {
 
     /**
      * Obtiene formaciones de currículum.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<CvFormacion> getFormaciones() {
         return formaciones;
@@ -106,7 +107,7 @@ public class CV {
 
     /**
      * Obtiene habilidades de currículum.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<CvHabilidad> getHabilidades() {
         return habilidades;
@@ -122,7 +123,7 @@ public class CV {
 
     /**
      * Obtiene idiomas de currículum.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<CvIdioma> getIdiomas() {
         return idiomas;
@@ -138,7 +139,7 @@ public class CV {
 
     /**
      * Obtiene certificaciones de currículum.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<CvCertificacion> getCertificaciones() {
         return certificaciones;

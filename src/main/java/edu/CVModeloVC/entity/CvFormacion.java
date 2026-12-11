@@ -2,9 +2,9 @@ package edu.CVModeloVC.entity;
 
 import jakarta.persistence.*;
 
-/** Representa currículum (formación) en la aplicación.
- *
- * @author ABR
+/**
+ * Relación entre un CV y una formación seleccionada para mostrar.
+ * Guarda la posición de esa formación dentro de la sección del currículum.
  */
 @Entity
 @Table(name = "cv_formaciones", uniqueConstraints = {
@@ -60,7 +60,7 @@ public class CvFormacion {
 
     /**
      * Obtiene identificador CV formación de currículum (formación).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdCvFormacion() {
         return idCvFormacion;
@@ -76,7 +76,7 @@ public class CvFormacion {
 
     /**
      * Obtiene CV de currículum (formación).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public CV getCv() {
         return cv;
@@ -92,7 +92,7 @@ public class CvFormacion {
 
     /**
      * Obtiene formación de currículum (formación).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Formacion getFormacion() {
         return formacion;
@@ -108,7 +108,7 @@ public class CvFormacion {
 
     /**
      * Obtiene posicion de currículum (formación).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public int getPosicion() {
         return posicion;

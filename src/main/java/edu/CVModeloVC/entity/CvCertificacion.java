@@ -3,7 +3,8 @@ package edu.CVModeloVC.entity;
 import jakarta.persistence.*;
 
 /**
- * Representa currículum (certificación) en la aplicación.
+ * Relación entre un CV y una certificación incluida en él.
+ * Guarda además la posición de presentación de esa certificación.
  */
 @Entity
 @Table(name = "cv_certificaciones", uniqueConstraints = {
@@ -59,7 +60,7 @@ public class CvCertificacion {
 
         /**
          * Obtiene identificador CV certificación de currículum (certificación).
-         * @return resultado obtenido al ejecutar la operación.
+         * @return
          */
         public Long getIdCvCertificacion() {
             return idCvCertificacion;
@@ -75,7 +76,7 @@ public class CvCertificacion {
 
         /**
          * Obtiene CV de currículum (certificación).
-         * @return resultado obtenido al ejecutar la operación.
+         * @return
          */
         public CV getCv() {
             return cv;
@@ -91,7 +92,7 @@ public class CvCertificacion {
 
         /**
          * Obtiene certificación de currículum (certificación).
-         * @return resultado obtenido al ejecutar la operación.
+         * @return
          */
         public Certificacion getCertificacion() {
             return certificacion;
@@ -107,7 +108,7 @@ public class CvCertificacion {
 
         /**
          * Obtiene posicion de currículum (certificación).
-         * @return resultado obtenido al ejecutar la operación.
+         * @return
          */
         public int getPosicion() {
             return posicion;

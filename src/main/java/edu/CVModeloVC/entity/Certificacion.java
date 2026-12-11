@@ -6,8 +6,7 @@ import java.time.LocalDate;
 
 
 /**
- * @author ABR
- * Representa certificación en la aplicación.
+ * Credencial profesional obtenida por un alumno, que se almacena en la base de datos y se muestra en el CV.
  */
 @Entity
 
@@ -33,7 +32,7 @@ public class Certificacion {
 
 
     /**
-     * Crea una instancia de certificación.
+     * Crea una instancia vacia  de certificación.
      */
     public Certificacion() {
     }
@@ -55,7 +54,7 @@ public class Certificacion {
 
     /**
      * Obtiene identificador certificación de certificación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdCertificacion() {
         return idCertificacion;
@@ -71,7 +70,7 @@ public class Certificacion {
 
     /**
      * Obtiene titulo de certificación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getTitulo() {
         return titulo;
@@ -87,7 +86,7 @@ public class Certificacion {
 
     /**
      * Obtiene emision de certificación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getEmision() {
         return emision;
@@ -103,7 +102,7 @@ public class Certificacion {
 
     /**
      * Obtiene fecha obtencion de certificación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public LocalDate getFechaObtencion() {
         return fechaObtencion;
@@ -119,7 +118,7 @@ public class Certificacion {
 
     /**
      * Obtiene alumno de certificación.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Alumno getAlumno() {
         return alumno;

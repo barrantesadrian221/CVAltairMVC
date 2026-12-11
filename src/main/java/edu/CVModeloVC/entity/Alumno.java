@@ -6,9 +6,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Representa alumno en la aplicación.
- *
- * @author ABR
+/**
+ * Entidad  que representa una cuenta de alumno existente en la base de datos.
  */
 @Entity
 @Table(name = "alumnos", uniqueConstraints = {
@@ -37,6 +36,9 @@ public class Alumno {
 
     @Column(name = "n_seguridad_social", nullable = false, length = 12)
     private String numeroSeguridadSocial;
+
+    @Column(name = "telefono", nullable = false, length = 15)
+    private String telefono;
 
     @Column(name = "tutorial_completado", nullable = false)
     private Boolean tutorialCompletado;
@@ -70,7 +72,7 @@ public class Alumno {
     private List<Certificacion> certificaciones = new ArrayList<>();
 
     /**
-     * Crea una instancia de alumno.
+     * Crea una  instancia vacía del alumno
      */
     public Alumno() {
     }
@@ -102,14 +104,14 @@ public class Alumno {
 
     /**
      * Obtiene identificador alumno de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdAlumno() {
         return idAlumno;
     }
 
     /**
-     * Establece identificador alumno en alumno.
+     * Establece id alumno en alumno.
      * @param idAlumno
      */
     public void setIdAlumno(Long idAlumno) {
@@ -118,7 +120,7 @@ public class Alumno {
 
     /**
      * Obtiene nombre de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getNombre() {
         return nombre;
@@ -134,7 +136,7 @@ public class Alumno {
 
     /**
      * Obtiene apellidos de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getApellidos() {
         return apellidos;
@@ -150,7 +152,7 @@ public class Alumno {
 
     /**
      * Obtiene DNI de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getDni() {
         return dni;
@@ -166,7 +168,7 @@ public class Alumno {
 
     /**
      * Obtiene correo electrónico de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getEmail() {
         return email;
@@ -182,7 +184,7 @@ public class Alumno {
 
     /**
      * Obtiene número seguridad social de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getNumeroSeguridadSocial() {
         return numeroSeguridadSocial;
@@ -198,7 +200,7 @@ public class Alumno {
 
     /**
      * Obtiene tutorial completado de alumno.
-     * @return true si se cumple la condición comprobada; false en caso contrario.
+     * @return
      */
     public boolean isTutorialCompletado() {
         return tutorialCompletado;
@@ -224,7 +226,7 @@ public class Alumno {
 
     /**
      * Obtiene fecha nacimiento de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
@@ -239,8 +241,8 @@ public class Alumno {
     }
 
     /**
-     *
-     * @return password
+     * recoge la contraseña de alumno.
+     * @return
      */
     public String getPassword() {
         return password;
@@ -256,7 +258,7 @@ public class Alumno {
 
     /**
      * Obtiene CV de alumno.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public CV getCv() {
         return cv;
@@ -272,7 +274,7 @@ public class Alumno {
 
     /**
      * Obtiene experiencias de alumno.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<Experiencia> getExperiencias() {
         return experiencias;
@@ -288,7 +290,7 @@ public class Alumno {
 
     /**
      * Obtiene formaciones de alumno.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<Formacion> getFormaciones() {
         return formaciones;
@@ -304,7 +306,7 @@ public class Alumno {
 
     /**
      * Obtiene habilidades de alumno.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<HabilidadTecnica> getHabilidades() {
         return habilidades;
@@ -320,7 +322,7 @@ public class Alumno {
 
     /**
      * Obtiene idiomas de alumno.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<Idioma> getIdiomas() {
         return idiomas;
@@ -336,7 +338,7 @@ public class Alumno {
 
     /**
      * Obtiene certificaciones de alumno.
-     * @return lista con los registros obtenidos.
+     * @return
      */
     public List<Certificacion> getCertificaciones() {
         return certificaciones;

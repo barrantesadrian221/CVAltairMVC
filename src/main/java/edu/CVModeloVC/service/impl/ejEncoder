@@ -1,0 +1,16 @@
+package edu.CVModeloVC.service.impl;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+// Explicacion para mi para entender como funciona el encoder de contraseñas en Spring Security.
+public class EjEncoder {
+    public static void main(String[] args) {
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+
+        String clave = "claveSoloParaPrueba";
+        String hash = encoder.encode(clave);
+
+        System.out.println("Hash: " + hash);
+        System.out.println("Coincide: " + encoder.matches(clave, hash));
+    }
+}

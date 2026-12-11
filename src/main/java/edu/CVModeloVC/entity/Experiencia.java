@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 
 
 /**
- * Representa experiencia en la aplicación.
- * @author ABR
+ * Experiencia laboral perteneciente a un alumno.
+ * Se puede reutilizar en el CV mediante la entidad CvExperiencia.
  */
 
 
@@ -59,7 +59,7 @@ public class Experiencia {
 
     /**
      * Obtiene identificador experiencia de experiencia.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdExperiencia() {
         return idExperiencia;
@@ -75,7 +75,7 @@ public class Experiencia {
 
     /**
      * Obtiene puesto de experiencia.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getPuesto() {
         return puesto;
@@ -91,7 +91,7 @@ public class Experiencia {
 
     /**
      * Obtiene empresa de experiencia.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getEmpresa() {
         return empresa;
@@ -107,7 +107,7 @@ public class Experiencia {
 
     /**
      * Obtiene periodo de experiencia.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getPeriodo() {
         return periodo;
@@ -123,7 +123,7 @@ public class Experiencia {
 
     /**
      * Obtiene descripcion de experiencia.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getDescripcion() {
         return descripcion;
@@ -139,7 +139,7 @@ public class Experiencia {
 
     /**
      * Obtiene alumno de experiencia.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Alumno getAlumno() {
         return alumno;

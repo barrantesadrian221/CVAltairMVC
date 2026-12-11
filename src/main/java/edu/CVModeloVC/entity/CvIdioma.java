@@ -2,15 +2,14 @@ package edu.CVModeloVC.entity;
 
 import jakarta.persistence.*;
 
-
+/**
+ * Relación entre un CV y un idioma seleccionado para mostrar.
+ * Guarda la posición de presentación del idioma dentro del currículum.
+ */
 @Entity
 @Table(name = "cv_idiomas", uniqueConstraints = {
         @UniqueConstraint(name = "uk_cv_idioma", columnNames = {"id_cv", "id_idioma"})
 })
-/** Representa currículum (idioma) en la aplicación.
- *
- * @author ABR
- */
 public class CvIdioma {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -61,7 +60,7 @@ public class CvIdioma {
 
     /**
      * Obtiene identificador CV idioma de currículum (idioma).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdCvIdioma() {
         return idCvIdioma;
@@ -77,7 +76,7 @@ public class CvIdioma {
 
     /**
      * Obtiene CV de currículum (idioma).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public CV getCv() {
         return cv;
@@ -93,7 +92,7 @@ public class CvIdioma {
 
     /**
      * Obtiene idioma de currículum (idioma).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Idioma getIdioma() {
         return idioma;
@@ -109,7 +108,7 @@ public class CvIdioma {
 
     /**
      * Obtiene posicion de currículum (idioma).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public int getPosicion() {
         return posicion;

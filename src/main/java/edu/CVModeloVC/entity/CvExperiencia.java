@@ -2,9 +2,9 @@ package edu.CVModeloVC.entity;
 
 import jakarta.persistence.*;
 
-/** Representa currículum (experiencia) en la aplicación.
- *
- * @author ABR
+/**
+ * Relación entre un CV y una experiencia laboral seleccionada para mostrar.
+ * La posición pertenece a la inclusión en el CV, no al registro de experiencia.
  */
 @Entity
 @Table(name = "cv_experiencias", uniqueConstraints = {
@@ -61,7 +61,7 @@ public class CvExperiencia {
 
     /**
      * Obtiene identificador CV experiencia de currículum (experiencia).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdCvExperiencia() {
         return idCvExperiencia;
@@ -77,7 +77,7 @@ public class CvExperiencia {
 
     /**
      * Obtiene CV de currículum (experiencia).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public CV getCv() {
         return cv;
@@ -93,7 +93,7 @@ public class CvExperiencia {
 
     /**
      * Obtiene experiencia de currículum (experiencia).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Experiencia getExperiencia() {
         return experiencia;
@@ -109,7 +109,7 @@ public class CvExperiencia {
 
     /**
      * Obtiene posicion de currículum (experiencia).
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public int getPosicion() {
         return posicion;

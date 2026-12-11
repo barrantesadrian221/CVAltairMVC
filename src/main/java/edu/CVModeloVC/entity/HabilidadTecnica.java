@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 
 
 /**
- * Representa habilidad técnica en la aplicación.
- * @author ABR
+ * Habilidad técnica registrada para un alumno.
+ * Puede marcarse como destacada y seleccionarse para el CV mediante CvHabilidad.
  */
 @Entity
 @Table(name = "habilidades")
@@ -51,7 +51,7 @@ public class HabilidadTecnica {
 
     /**
      * Obtiene identificador habilidad técnica de habilidad técnica.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Long getIdHabilidadTecnica() {
         return idHabilidadTecnica;
@@ -67,7 +67,7 @@ public class HabilidadTecnica {
 
     /**
      * Obtiene nombre de habilidad técnica.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getNombre() {
         return nombre;
@@ -83,7 +83,7 @@ public class HabilidadTecnica {
 
     /**
      * Obtiene descripcion de habilidad técnica.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public String getDescripcion() {
         return descripcion;
@@ -99,7 +99,7 @@ public class HabilidadTecnica {
 
     /**
      * Obtiene destacada de habilidad técnica.
-     * @return true si se cumple la condición comprobada; false en caso contrario.
+     * @return
      */
     public boolean isDestacada() {
         return destacada;
@@ -115,7 +115,7 @@ public class HabilidadTecnica {
 
     /**
      * Obtiene alumno de habilidad técnica.
-     * @return resultado obtenido al ejecutar la operación.
+     * @return
      */
     public Alumno getAlumno() {
         return alumno;
