@@ -1,0 +1,79 @@
+@baseUrl = http://localhost:8080
+
+### GET /cv sin sesión: debe redirigir a /login
+GET {{baseUrl}}/cv
+
+### Crear alumno Juanjo (actualmente responde 404: falta implementar /api/alumnos)
+POST {{baseUrl}}/api/alumnos
+Content-Type: application/json
+
+{
+  "dni": "12445158A",
+  "nombre": "Juanjo",
+  "apellidos": "García Martínez",
+  "email": "juanjo.garcia@altair.edu",
+  "numeroSeguridadSocial": "181222167840",
+  "telefono": "600000001",
+  "fechaNacimiento": "2002-05-14",
+  "tutorialCompletado": false,
+  "password": "JuanjoTest123"
+}
+
+### Login de Juanjo
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email=juanjo.garcia@altair.edu&password=JuanjoTest123
+
+### GET del CV de Juanjo usando la sesión del login anterior
+GET {{baseUrl}}/cv
+
+### Crear alumna Marta (actualmente responde 404: falta implementar /api/alumnos)
+POST {{baseUrl}}/api/alumnos
+Content-Type: application/json
+
+{
+  "dni": "23456789B",
+  "nombre": "Marta",
+  "apellidos": "López Ruiz",
+  "email": "marta.lopez@altair.edu",
+  "numeroSeguridadSocial": "181222167841",
+  "telefono": "600000002",
+  "fechaNacimiento": "2001-09-22",
+  "tutorialCompletado": false,
+  "password": "MartaTest123"
+}
+
+### Login de Marta
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email=marta.lopez@altair.edu&password=MartaTest123
+
+### GET del CV de Marta usando la sesión del login anterior
+GET {{baseUrl}}/cv
+
+### Crear alumno Diego (actualmente responde 404: falta implementar /api/alumnos)
+POST {{baseUrl}}/api/alumnos
+Content-Type: application/json
+
+{
+  "dni": "34567890C",
+  "nombre": "Diego",
+  "apellidos": "Sánchez Mora",
+  "email": "diego.sanchez@altair.edu",
+  "numeroSeguridadSocial": "181222167842",
+  "telefono": "600000003",
+  "fechaNacimiento": "2003-02-11",
+  "tutorialCompletado": false,
+  "password": "DiegoTest123"
+}
+
+### Login de Diego
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email=diego.sanchez@altair.edu&password=DiegoTest123
+
+### GET del CV de Diego usando la sesión del login anterior
+GET {{baseUrl}}/cv

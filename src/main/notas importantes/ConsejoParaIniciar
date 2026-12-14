@@ -1,0 +1,8 @@
+Se debe iniciar la app mediante la terminal del ide introduciendo ".\mvnw.cmd -Pdemo spring-boot:run "-Dspring-boot.run.profiles=demo"
+ya que sirve para iniciar los usuarios demo para usarlos:
+Luego abre: http://localhost:8080/login
+USUARIOS VALIDOS:
+ana.demo@example.test
+bruno.demo@example.test
+carla.demo@example.test
+CONTRASEÑAS: demo123

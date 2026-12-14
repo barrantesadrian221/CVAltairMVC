@@ -7,11 +7,13 @@ package edu.CVModeloVC.datos.perfil;
  * @param nombre nombre mostrado en la interfaz
  * @param apellidos apellidos mostrados en la interfaz
  * @param email correo asociado a la cuenta
+ * @param tutorialCompletado indica si el alumno ya completó el tutorial
  */
 public record AlumnoSesionDatos(
         Long idAlumno,
         String nombre,
         String apellidos,
-        String email
+        String email,
+        boolean tutorialCompletado
 ) {
 }

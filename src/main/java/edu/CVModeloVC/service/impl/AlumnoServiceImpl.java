@@ -91,7 +91,8 @@ public class AlumnoServiceImpl implements AlumnoService {
                 alumno.getIdAlumno(),
                 alumno.getNombre(),
                 alumno.getApellidos(),
-                alumno.getEmail()
+                alumno.getEmail(),
+                alumno.isTutorialCompletado()
         );
     }
 }

@@ -8,9 +8,12 @@
 </head>
 <body>
 <header>
-    <h1>Bienvenido</h1>
-    <p>Mi Currículum Vitae</p>
+    <h1 th:text="${alumno.nombre}">Bienvenido</h1>
+    <p th:text="${alumno.email}">Correo del alumno</p>
 </header>
+<script th:if="${!alumno.tutorialCompletado}">
+    alert("No has completado el tutorial.");
+</script>
 
 <main id="cv-principal">
     <p>CV de prueba actual.</p>

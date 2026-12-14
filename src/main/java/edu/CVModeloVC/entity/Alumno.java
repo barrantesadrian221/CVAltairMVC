@@ -88,8 +88,9 @@ public class Alumno {
      * @param tutorialCompletado
      * @param fechaNacimiento
      * @param password
+     * @param telefono
      */
-    public Alumno(Long idAlumno,String nombre, String apellidos, String dni, String email, String numeroSeguridadSocial, Boolean tutorialCompletado, LocalDate fechaNacimiento,String password) {
+    public Alumno(Long idAlumno,String nombre, String apellidos, String dni, String email, String numeroSeguridadSocial, Boolean tutorialCompletado, LocalDate fechaNacimiento,String password, String telefono) {
         this.idAlumno = idAlumno;
         this.nombre = nombre;
         this.apellidos = apellidos;
@@ -99,6 +100,7 @@ public class Alumno {
         this.tutorialCompletado = tutorialCompletado;
         this.fechaNacimiento = fechaNacimiento;
         this.password =password;
+        this.telefono = telefono;
     }
 
 
@@ -254,6 +256,20 @@ public class Alumno {
      */
     public void setPassword(String password) {
         this.password = password;
+    }
+  /**
+     * Obtiene teléfono de alumno.
+     * @return
+     */
+    public String getTelefono() {
+        return telefono;
+    }
+    /**
+     * Establece teléfono en alumno.
+     * @param telefono
+     */
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
     }
 
     /**
