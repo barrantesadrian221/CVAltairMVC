@@ -1,0 +1,50 @@
+body {
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.inicio-estilizado {
+    position: relative;
+    max-width: 22rem;
+    margin: 1.5rem auto;
+}
+
+.inicio-estilizado input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.2rem 0.75rem 0.5rem;
+}
+
+.inicio-estilizado label {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    transform: translateY(-50%);
+    transition: 0.2s ease;
+    pointer-events: none;
+}
+
+.inicio-estilizado input:focus + label,
+.inicio-estilizado input:not(:placeholder-shown) + label {
+    top: 0.35rem;
+    transform: none;
+    font-size: 0.75rem;
+}
+
+.iniciar-sesion {
+    background-color: #3f42f7;
+    color: white;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    padding: 0.6rem 1.2rem;
+}
+
+.iniciar-sesion:hover {
+    background-color: #2e32c7;
+    transition: background-color 1s ease;
+}
+
+.iniciar-sesion:active {
+    background-color: #1e1f9c;
+}

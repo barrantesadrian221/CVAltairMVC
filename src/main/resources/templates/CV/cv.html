@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Currículum Vitae del alumno">
     <title>Mi Currículum Vitae</title>
+    <link rel="stylesheet" th:href="@{/header.css}">
+    <link rel="stylesheet" th:href="@{/cv.css}">
+    <link rel="stylesheet" th:href="@{/footer.css}">
 </head>
 <body>
-<header>
+<div th:replace="~{Comunes/header :: header}"></div>
+<section class="perfil">
     <h1 th:text="${alumno.nombre}">Bienvenido</h1>
     <p th:text="${alumno.email}">Correo del alumno</p>
-</header>
+</section>
 <script th:if="${!alumno.tutorialCompletado}">
     alert("No has completado el tutorial.");
 </script>
@@ -126,8 +130,6 @@
     </section>
 </main>
 
-<footer>
-    <p>Fin del currículum</p>
-</footer>
+<div th:replace="~{Comunes/footer :: footer}"></div>
 </body>
 </html>
