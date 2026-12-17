@@ -2,7 +2,23 @@ Se debe iniciar la app mediante la terminal del ide introduciendo .\mvnw.cmd -Pd
 ya que sirve para iniciar los usuarios demo para usarlos:
 Luego abre: http://localhost:8080/login
 USUARIOS VALIDOS:
-ana.demo@example.test
-bruno.demo@example.test
+ana.demo@example.test   //tutorial no completado
+impre.decible@gmail.com   contraseña: 1234
 carla.demo@example.test
 CONTRASEÑAS: demo123
+
+
+QUE QUEDA POR HACER
+OBLIGATORIO
+hacer que cada usuario este enlazado a una info de cv
+poder guardar los datos de ese cv
+Vista previa de ese cv
+Descarga en pdf de ese cv
+Retocar las excepciones individuales
+CSS del CV
+
+
+OPCIONAL PERO IMPORTANTE
+Tener más opciones como borrar una aptitud del cv //si no pongo editar que se borre y se deba poner de nuevo
+Hacer tutorial paso por paso del que no lo tenga completado
+Mayor numero de usuarios y validacion de datos

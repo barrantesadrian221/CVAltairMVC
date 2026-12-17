@@ -43,8 +43,10 @@ body {
 .iniciar-sesion:hover {
     background-color: #2e32c7;
     transition: background-color 1s ease;
+    transform: scale(1.05);
 }
 
 .iniciar-sesion:active {
     background-color: #1e1f9c;
+    transform: scale(1.01);
 }

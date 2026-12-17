@@ -21,4 +21,15 @@ public interface CvService {
      * @return datos del CV recuperado o recién creado
      */
     CVDatos obtenerOCrear(Long idAlumno);
+
+    /**
+     * Añade una habilidad técnica al CV del alumno.
+     *
+     * @param idAlumno identificador del propietario
+     * @param nombre nombre de la habilidad
+     * @param descripcion detalle opcional de la habilidad
+     * @param destacada indica si la habilidad debe resaltarse en el CV
+     */
+    void agregarHabilidad(Long idAlumno, String nombre, String descripcion, boolean destacada);
+    void agregarExperiencia(Long idAlumno, String puesto, String empresa, String periodo, String descripcion);
 }

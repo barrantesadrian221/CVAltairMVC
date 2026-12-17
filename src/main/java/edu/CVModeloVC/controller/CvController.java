@@ -1,10 +1,13 @@
 package edu.CVModeloVC.controller;
 
 import edu.CVModeloVC.service.AlumnoService;
+import edu.CVModeloVC.service.CvService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Controla el acceso a la página inicial del currículum.
@@ -13,9 +16,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class CvController {
 
     private final AlumnoService alumnoService;
+    private final CvService cvService;
 
-    public CvController(AlumnoService alumnoService) {
+    public CvController(AlumnoService alumnoService, CvService cvService) {
         this.alumnoService = alumnoService;
+        this.cvService = cvService;
     }
 
     /**
@@ -38,6 +43,43 @@ public class CvController {
         }
 
         model.addAttribute("alumno", alumno.get());
+        model.addAttribute("cv", cvService.obtenerOCrear(idAlumno));
         return "CV/cv";
+    }
+
+
+    @PostMapping("/cv/habilidades")
+    public String guardarHabilidades(
+        @RequestParam("habilidad-nombre") String nombre,
+        @RequestParam("habilidad-descripcion") String descripcion,
+        @RequestParam(value = "habilidad-destacada", defaultValue = "false") boolean destacada,
+        HttpSession session
+    ) {
+        Object idSesion = session.getAttribute(LoginController.SESSION_ALUMNO_ID);
+        if (!(idSesion instanceof Long idAlumno)) {
+            return "redirect:/login";
+        }
+
+        cvService.agregarHabilidad(idAlumno, nombre, descripcion, destacada);
+        return "redirect:/cv";
+    }
+
+
+
+    @PostMapping("/cv/experiencia")
+    public  String guardarExperiencia(
+        @RequestParam("experiencia-puesto") String puesto,
+        @RequestParam("experiencia-empresa") String empresa,
+        @RequestParam("experiencia-periodo") String periodo,
+        @RequestParam("experiencia-descripcion")String descripcion,
+           HttpSession session
+    ) {
+        Object idSesion = session.getAttribute(LoginController.SESSION_ALUMNO_ID);
+        if (!(idSesion instanceof Long idAlumno)) {
+            return "redirect:/login";
+        }
+
+        cvService.agregarExperiencia(idAlumno, puesto, empresa, periodo, descripcion);
+        return "redirect:/cv";
     }
 }

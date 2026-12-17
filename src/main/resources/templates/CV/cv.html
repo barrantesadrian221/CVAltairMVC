@@ -26,7 +26,7 @@
         <h2>Habilidades técnicas</h2>
         <details>
             <summary>Añadir habilidad</summary>
-            <form>
+            <form th:action="@{/cv/habilidades}" method="post">
                 <label for="habilidad-nombre">Nombre:</label>
                 <input id="habilidad-nombre" name="habilidad-nombre" type="text" maxlength="100" required>
 
@@ -36,9 +36,17 @@
                 <input id="habilidad-destacada" name="habilidad-destacada" type="checkbox" value="true">
                 <label for="habilidad-destacada">Habilidad destacada</label>
 
-                <button type="button">Guardar</button>
+                <button type="submit">Guardar</button>
             </form>
         </details>
+        <!-- Mostrar habilidades existentes -->
+        <ul>
+            <li th:each="habilidad : ${cv.habilidades}">
+                <strong th:text="${habilidad.nombre}">Habilidad</strong>
+                <span th:if="${habilidad.destacada}">Destacada</span>
+                <p th:text="${habilidad.descripcion}"></p>
+            </li>
+        </ul>
     </section>
     <hr>
 
@@ -46,7 +54,7 @@
         <h2>Experiencia</h2>
         <details>
             <summary>Añadir experiencia</summary>
-            <form>
+            <form th:action="@{/cv/experiencia}" method="post">
                 <label for="experiencia-puesto">Puesto:</label>
                 <input id="experiencia-puesto" name="experiencia-puesto" type="text" maxlength="100" required>
 
@@ -59,9 +67,17 @@
                 <label for="experiencia-descripcion">Descripción:</label>
                 <textarea id="experiencia-descripcion" name="experiencia-descripcion"></textarea>
 
-                <button type="button">Guardar</button>
+                <button type="submit">Guardar</button>
             </form>
         </details>
+        <ul>
+            <li th:each="experiencia : ${cv.experiencias}">
+                <strong th:text="${experiencia.puesto}">Puesto</strong>
+                <span th:text="${experiencia.empresa}">Empresa</span>
+                <p th:text="${experiencia.periodo}">Periodo</p>
+                <p th:text="${experiencia.descripcion}">Descripción</p>
+            </li>
+        </ul>
     </section>
     <hr>
 
@@ -82,7 +98,7 @@
                 <input id="formacion-en-curso" name="formacion-en-curso" type="checkbox" value="true">
                 <label for="formacion-en-curso">Formación en curso</label>
 
-                <button type="button">Guardar</button>
+                <button type="submit">Guardar</button>
             </form>
         </details>
     </section>
@@ -92,7 +108,7 @@
         <h2>Certificaciones</h2>
         <details>
             <summary>Añadir certificación</summary>
-            <form>
+            <form th:action="@{/cv/certificaciones}" method="post">
                 <label for="certificacion-titulo">Título:</label>
                 <input id="certificacion-titulo" name="certificacion-titulo" type="text" maxlength="150" required>
 
@@ -102,7 +118,7 @@
                 <label for="certificacion-fecha">Fecha de obtención:</label>
                 <input id="certificacion-fecha" name="certificacion-fecha" type="date" required>
 
-                <button type="button">Guardar</button>
+                <button type="submit">Guardar</button>
             </form>
         </details>
     </section>
@@ -112,7 +128,7 @@
         <h2>Idiomas</h2>
         <details>
             <summary>Añadir idioma</summary>
-            <form>
+            <form th:action="@{/cv/idiomas}" method="post">
                 <label for="idioma-nombre">Idioma:</label>
                 <input id="idioma-nombre" name="idioma-nombre" type="text" maxlength="50" required>
 
@@ -124,7 +140,7 @@
                     <option value="C1/C2">C1 / C2</option>
                 </select>
 
-                <button type="button">Guardar</button>
+                <button type="submit">Guardar</button>
             </form>
         </details>
     </section>

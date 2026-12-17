@@ -36,14 +36,14 @@ public class DemoDataConfig {
             guardarAlumnoSiNoExiste(
                     alumnoRepository,
                     passwordEncoder,
-                    "Bruno",
-                    "Demo",
-                    "bruno.demo@example.test",
-                    "600000002",
+                    "Impre",
+                    "Decible",
+                    "impre.decible@gmail.com",
+                    "603406012",
                     true,
                     "DEMO000002",
                     "demo-ss-002",
-                    "demo123"
+                    "1234"
             );
             guardarAlumnoSiNoExiste(
                     alumnoRepository,
