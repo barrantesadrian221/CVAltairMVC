@@ -8,15 +8,13 @@ import edu.CVModeloVC.datos.cv.FormacionDatos;
 import edu.CVModeloVC.datos.cv.HabilidadTecnicaDatos;
 import edu.CVModeloVC.datos.cv.IdiomaDatos;
 import edu.CVModeloVC.entity.*;
-import edu.CVModeloVC.repository.AlumnoRepository;
-import edu.CVModeloVC.repository.CvRepository;
-import edu.CVModeloVC.repository.ExperienciaRepository;
-import edu.CVModeloVC.repository.HabilidadTecnicaRepository;
+import edu.CVModeloVC.repository.*;
 import edu.CVModeloVC.service.CvService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 @Service
@@ -26,17 +24,26 @@ public class CvServiceImpl implements CvService {
     private final AlumnoRepository alumnoRepository;
     private final HabilidadTecnicaRepository habilidadTecnicaRepository;
     private final ExperienciaRepository experienciaRepository;
+    private final FormacionRepository formacionRepository;
+    private final CertificacionRepository certificacionRepository;
+    private final IdiomaRepository idiomaRepository;
 
     public CvServiceImpl(
             CvRepository cvRepository,
             AlumnoRepository alumnoRepository,
             HabilidadTecnicaRepository habilidadTecnicaRepository,
-            ExperienciaRepository experienciaRepository
+            ExperienciaRepository experienciaRepository,
+            FormacionRepository formacionRepository,
+            CertificacionRepository certificacionRepository,
+            IdiomaRepository idiomaRepository
     ) {
         this.cvRepository = cvRepository;
         this.alumnoRepository = alumnoRepository;
         this.habilidadTecnicaRepository = habilidadTecnicaRepository;
         this.experienciaRepository = experienciaRepository;
+        this.formacionRepository = formacionRepository;
+        this.certificacionRepository = certificacionRepository;
+        this.idiomaRepository = idiomaRepository;
     }
 
     @Override
@@ -75,6 +82,11 @@ public class CvServiceImpl implements CvService {
     }
 
     @Override
+    public void eliminarHabilidad(Long idAlumno, Long idHabilidad) {
+
+    }
+
+    @Override
     @Transactional
     public void agregarExperiencia(Long idAlumno, String puesto, String empresa, String periodo, String descripcion) {
         CV cv = obtenerOCrearCvEntidad(idAlumno);
@@ -93,6 +105,125 @@ public class CvServiceImpl implements CvService {
         relacion.setPosicion(cv.getExperiencias().size());
           cv.getExperiencias().add(relacion);
         cvRepository.save(cv);
+    }
+
+    @Override
+    @Transactional
+    public void eliminarExperiencia(Long idAlumno, Long idExperiencia) {
+        CV cv = cvRepository.findByAlumno_IdAlumno(idAlumno)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No existe un CV para el alumno con ID " + idAlumno
+                ));
+
+        boolean eliminada = cv.getExperiencias().removeIf(
+                relacion -> idExperiencia.equals(relacion.getExperiencia().getIdExperiencia())
+        );
+        if (!eliminada) {
+            throw new EntityNotFoundException(
+                    "No existe la experiencia con ID " + idExperiencia + " en el CV del alumno"
+            );
+        }
+
+        cvRepository.save(cv);
+    }
+
+    @Override
+    @Transactional
+    public void agregarFormacion(Long idAlumno, String titulo, String centro, String periodo, boolean enCurso) {
+        CV cv = obtenerOCrearCvEntidad(idAlumno);
+        Formacion formacion = new Formacion();
+        formacion.setTitulo(titulo);
+        formacion.setCentro(centro);
+        formacion.setPeriodo(periodo);
+        formacion.setEnCurso(enCurso);
+
+
+        Formacion formacionGuardada = formacionRepository.save(formacion);
+
+        CvFormacion relacion = new CvFormacion();
+        relacion.setCv(cv);
+        relacion.setFormacion(formacionGuardada);
+        relacion.setPosicion(cv.getFormaciones().size());
+        cv.getFormaciones().add(relacion);
+        cvRepository.save(cv);
+
+
+    }
+
+    @Override
+    @Transactional
+    public void eliminarFormacion(Long idAlumno, Long idFormacion) {
+        CV cv = cvRepository.findByAlumno_IdAlumno(idAlumno)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No existe un CV para el alumno con ID " + idAlumno
+                ));
+
+        boolean eliminada = cv.getFormaciones().removeIf(
+                relacion -> idFormacion.equals(relacion.getFormacion().getIdFormacion())
+        );
+        if (!eliminada) {
+            throw new EntityNotFoundException(
+                    "No existe la experiencia con ID " + idFormacion + " en el CV del alumno"
+            );
+        }
+
+        cvRepository.save(cv);
+    }
+
+
+    @Override
+    @Transactional
+    public void agregarCertificacion(Long idAlumno, String titulo, String emision, LocalDate fechaObtencion) {
+        CV cv = obtenerOCrearCvEntidad(idAlumno);
+        Certificacion certificacion = new Certificacion();
+        certificacion.setTitulo(titulo);
+        certificacion.setEmision(emision);
+        certificacion.setFechaObtencion(fechaObtencion);
+        certificacion.setAlumno(cv.getAlumno());
+
+        Certificacion certificacionGuardada = certificacionRepository.save(certificacion);
+
+        CvCertificacion relacion = new CvCertificacion();
+        relacion.setCv(cv);
+        relacion.setCertificacion(certificacionGuardada);
+        relacion.setPosicion(cv.getCertificaciones().size());
+        cv.getCertificaciones().add(relacion);
+        cvRepository.save(cv);
+    }
+
+    @Override
+    @Transactional
+    public void eliminarCertificacion(Long idAlumno, Long idCertificacion) {
+CV cv =cvRepository.findByAlumno_IdAlumno(idAlumno)
+        .orElseThrow(() -> new EntityNotFoundException("No existe un CV para el alumno con id" +idAlumno));
+
+boolean eliminada =cv.getCertificaciones().removeIf(
+        relacion -> idCertificacion.equals(relacion.getCertificacion().getIdCertificacion())
+);
+    }
+
+    @Override
+    @Transactional
+    public void agregarIdioma(Long idAlumno, String nombre, String nivel) {
+        CV cv = obtenerOCrearCvEntidad(idAlumno);
+        Idioma idioma = new Idioma();
+        idioma.setNombre(nombre);
+        idioma.setNivel(nivel);
+        idioma.setAlumno(cv.getAlumno());
+
+        Idioma idiomaGuardado = idiomaRepository.save(idioma);
+
+        CvIdioma relacion = new CvIdioma();
+        relacion.setCv(cv);
+        relacion.setIdioma(idiomaGuardado);
+        relacion.setPosicion(cv.getIdiomas().size());
+        cv.getIdiomas().add(relacion);
+        cvRepository.save(cv);
+    }
+
+    @Override
+    public void eliminarIdioma(Long idAlumno, Long idIdioma) {
+
     }
 
 

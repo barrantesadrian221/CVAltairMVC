@@ -1,0 +1,24 @@
+#cv-principal {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.cv-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+#cv-vista-previa {
+    padding: 1rem;
+    border: 1px solid #ccc;
+    background-color: #ececec;
+}
+
+@media (max-width: 800px) {
+    .cv-layout {
+        grid-template-columns: 1fr;
+    }
+}

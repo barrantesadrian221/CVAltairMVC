@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestiona los datos de tu currículum">
+    <title>Editar currículum</title>
+    <link rel="stylesheet" th:href="@{/header.css}">
+    <link rel="stylesheet" th:href="@{/cvEdicion.css}">
+    <link rel="stylesheet" th:href="@{/footer.css}">
+</head>
+<body>
+<div th:replace="~{Comunes/header :: header}"></div>
+
+<main id="cv-principal">
+    <header>
+        <h1>Editar o eliminar datos del currículum</h1>
+        <p th:text="${alumno.nombre}">Nombre del alumno</p>
+        <a th:href="@{/cv}">Volver al currículum</a>
+    </header>
+
+    <section id="editar-habilidades">
+        <h2>Habilidades técnicas</h2>
+        <p th:if="${#lists.isEmpty(cv.habilidades)}">Todavía no has añadido habilidades.</p>
+        <ul>
+            <li th:each="habilidad : ${cv.habilidades}">
+                <strong th:text="${habilidad.nombre}">Habilidad</strong>
+                <span th:if="${habilidad.destacada}">Destacada</span>
+                <p th:text="${habilidad.descripcion}">Descripción</p>
+                <button type="button">Editar</button>
+                <button type="button">Eliminar</button>
+            </li>
+        </ul>
+    </section>
+
+    <section id="editar-experiencias">
+        <h2>Experiencia</h2>
+        <p th:if="${#lists.isEmpty(cv.experiencias)}">Todavía no has añadido experiencia.</p>
+        <ul>
+            <li th:each="experiencia : ${cv.experiencias}">
+                <strong th:text="${experiencia.puesto}">Puesto</strong>
+                <span th:text="${experiencia.empresa}">Empresa</span>
+                <p th:text="${experiencia.periodo}">Periodo</p>
+                <p th:text="${experiencia.descripcion}">Descripción</p>
+                <button type="button">Editar</button>
+                <form th:action="@{/cv/experiencia/{id}/eliminar(id=${experiencia.idExperiencia})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+
+    <section id="editar-formaciones">
+        <h2>Formación</h2>
+        <p th:if="${#lists.isEmpty(cv.formaciones)}">Todavía no has añadido formación.</p>
+        <ul>
+            <li th:each="formacion : ${cv.formaciones}">
+                <strong th:text="${formacion.titulo}">Título</strong>
+                <span th:text="${formacion.centro}">Centro</span>
+                <p th:text="${formacion.periodo}">Periodo</p>
+                <p th:if="${formacion.enCurso}">Formación en curso</p>
+                <button type="button">Editar</button>
+                <form th:action="@{/cv/formacion/{id}/eliminar(id=${formacion.idFormacion})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+
+    <section id="editar-certificaciones">
+        <h2>Certificaciones</h2>
+        <p th:if="${#lists.isEmpty(cv.certificaciones)}">Todavía no has añadido certificaciones.</p>
+        <ul>
+            <li th:each="certificacion : ${cv.certificaciones}">
+                <strong th:text="${certificacion.titulo}">Título</strong>
+                <span th:text="${certificacion.emision}">Entidad emisora</span>
+                <p th:text="${certificacion.fechaObtencion}">Fecha de obtención</p>
+                <button type="button">Editar</button>
+               <form th:action="@{/cv/certificacion/{id}/eliminar(id=${certificacion.idCertificacion})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </li>
+        </ul>
+    </section>
+
+    <section id="editar-idiomas">
+        <h2>Idiomas</h2>
+        <p th:if="${#lists.isEmpty(cv.idiomas)}">Todavía no has añadido idiomas.</p>
+        <ul>
+            <li th:each="idioma : ${cv.idiomas}">
+                <strong th:text="${idioma.nombre}">Idioma</strong>
+                <span th:text="${idioma.nivel}">Nivel</span>
+                <button type="button">Editar</button>
+                <button type="button">Eliminar</button>
+            </li>
+        </ul>
+    </section>
+
+    <button type="button">Descargar currículum en PDF</button>
+</main>
+
+<div th:replace="~{Comunes/footer :: footer}"></div>
+</body>
+</html>

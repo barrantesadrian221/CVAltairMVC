@@ -20,9 +20,11 @@
 </script>
 
 <main id="cv-principal">
-    <p>CV de prueba actual.</p>
+    <h1>Completa tu currículum</h1>
 
-    <section id="cv-habilidades">
+    <div class="cv-layout">
+        <div class="cv-editor">
+            <section id="cv-habilidades">
         <h2>Habilidades técnicas</h2>
         <details>
             <summary>Añadir habilidad</summary>
@@ -39,18 +41,10 @@
                 <button type="submit">Guardar</button>
             </form>
         </details>
-        <!-- Mostrar habilidades existentes -->
-        <ul>
-            <li th:each="habilidad : ${cv.habilidades}">
-                <strong th:text="${habilidad.nombre}">Habilidad</strong>
-                <span th:if="${habilidad.destacada}">Destacada</span>
-                <p th:text="${habilidad.descripcion}"></p>
-            </li>
-        </ul>
-    </section>
-    <hr>
+            </section>
+            <hr>
 
-    <section id="cv-experiencia">
+            <section id="cv-experiencia">
         <h2>Experiencia</h2>
         <details>
             <summary>Añadir experiencia</summary>
@@ -70,22 +64,14 @@
                 <button type="submit">Guardar</button>
             </form>
         </details>
-        <ul>
-            <li th:each="experiencia : ${cv.experiencias}">
-                <strong th:text="${experiencia.puesto}">Puesto</strong>
-                <span th:text="${experiencia.empresa}">Empresa</span>
-                <p th:text="${experiencia.periodo}">Periodo</p>
-                <p th:text="${experiencia.descripcion}">Descripción</p>
-            </li>
-        </ul>
-    </section>
-    <hr>
+            </section>
+            <hr>
 
-    <section id="cv-formacion">
+            <section id="cv-formacion">
         <h2>Formación</h2>
         <details>
             <summary>Añadir formación</summary>
-            <form>
+            <form th:action="@{/cv/formacion}" method="post">
                 <label for="formacion-titulo">Título:</label>
                 <input id="formacion-titulo" name="formacion-titulo" type="text" maxlength="150" required>
 
@@ -95,16 +81,16 @@
                 <label for="formacion-periodo">Periodo:</label>
                 <input id="formacion-periodo" name="formacion-periodo" type="text" maxlength="50" required>
 
-                <input id="formacion-en-curso" name="formacion-en-curso" type="checkbox" value="true">
+                <input id="formacion-en-curso" name="formacion-enCurso" type="checkbox" value="true">
                 <label for="formacion-en-curso">Formación en curso</label>
 
                 <button type="submit">Guardar</button>
             </form>
         </details>
-    </section>
-    <hr>
+            </section>
+            <hr>
 
-    <section id="cv-certificaciones">
+            <section id="cv-certificaciones">
         <h2>Certificaciones</h2>
         <details>
             <summary>Añadir certificación</summary>
@@ -121,10 +107,10 @@
                 <button type="submit">Guardar</button>
             </form>
         </details>
-    </section>
-    <hr>
+            </section>
+            <hr>
 
-    <section id="cv-idiomas">
+            <section id="cv-idiomas">
         <h2>Idiomas</h2>
         <details>
             <summary>Añadir idioma</summary>
@@ -143,7 +129,77 @@
                 <button type="submit">Guardar</button>
             </form>
         </details>
-    </section>
+            </section>
+        </div>
+
+        <section id="cv-vista-previa">
+        <h2>Vista previa del currículum</h2>
+        <section class="perfil">
+            <h3 th:text="${alumno.nombre}">Nombre</h3>
+            <p th:text="${alumno.email}">Correo</p>
+        </section>
+
+        <section>
+            <h3>Habilidades técnicas</h3>
+            <ul>
+                <li th:each="habilidad : ${cv.habilidades}">
+                    <strong th:text="${habilidad.nombre}">Habilidad</strong>
+                    <span th:if="${habilidad.destacada}">Destacada</span>
+                    <p th:text="${habilidad.descripcion}"></p>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Experiencia</h3>
+            <ul>
+                <li th:each="experiencia : ${cv.experiencias}">
+                    <strong th:text="${experiencia.puesto}">Puesto</strong>
+                    <span th:text="${experiencia.empresa}">Empresa</span>
+                    <p th:text="${experiencia.periodo}">Periodo</p>
+                    <p th:text="${experiencia.descripcion}">Descripción</p>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Formación</h3>
+            <ul>
+                <li th:each="formacion : ${cv.formaciones}">
+                    <strong th:text="${formacion.titulo}">Título</strong>
+                    <span th:text="${formacion.centro}">Centro</span>
+                    <p th:text="${formacion.periodo}">Periodo</p>
+                    <p th:if="${formacion.enCurso}">Formación en curso</p>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Certificaciones</h3>
+            <ul>
+                <li th:each="certificacion : ${cv.certificaciones}">
+                    <strong th:text="${certificacion.titulo}">Título</strong>
+                    <span th:text="${certificacion.emision}">Entidad emisora</span>
+                    <p th:text="${certificacion.fechaObtencion}">Fecha de obtención</p>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Idiomas</h3>
+            <ul>
+                <li th:each="idioma : ${cv.idiomas}">
+                    <strong th:text="${idioma.nombre}">Idioma</strong>
+                    <span th:text="${idioma.nivel}">Nivel</span>
+                </li>
+            </ul>
+        </section>
+
+        <form th:action="@{/cv/edicion}" method="get">
+            <button type="submit">Editar o eliminar</button>
+        </form>
+        </section>
+    </div>
 </main>
 
 <div th:replace="~{Comunes/footer :: footer}"></div>

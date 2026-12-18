@@ -2,6 +2,7 @@ package edu.CVModeloVC.service;
 
 import edu.CVModeloVC.datos.cv.CVDatos;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 /** Operaciones de consulta y creación del CV de un alumno. */
@@ -31,5 +32,17 @@ public interface CvService {
      * @param destacada indica si la habilidad debe resaltarse en el CV
      */
     void agregarHabilidad(Long idAlumno, String nombre, String descripcion, boolean destacada);
+    void eliminarHabilidad(Long idAlumno, Long idHabilidad);
+
     void agregarExperiencia(Long idAlumno, String puesto, String empresa, String periodo, String descripcion);
+    void eliminarExperiencia(Long idAlumno, Long idExperiencia);
+
+    void agregarFormacion(Long idAlumno, String titulo, String centro, String periodo, boolean enCurso);
+    void eliminarFormacion(Long idAlumno, Long idFormacion);
+
+    void agregarCertificacion(Long idAlumno, String titulo, String emision, LocalDate fechaObtencion);
+    void eliminarCertificacion(Long idAlumno, Long idCertificacion);
+    
+    void agregarIdioma(Long idAlumno, String nombre, String nivel);
+    void eliminarIdioma(Long idAlumno, Long idIdioma);
 }

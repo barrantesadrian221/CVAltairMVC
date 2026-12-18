@@ -8,17 +8,3 @@ carla.demo@example.test
 CONTRASEÑAS: demo123
 
 
-QUE QUEDA POR HACER
-OBLIGATORIO
-hacer que cada usuario este enlazado a una info de cv
-poder guardar los datos de ese cv
-Vista previa de ese cv
-Descarga en pdf de ese cv
-Retocar las excepciones individuales
-CSS del CV
-
-
-OPCIONAL PERO IMPORTANTE
-Tener más opciones como borrar una aptitud del cv //si no pongo editar que se borre y se deba poner de nuevo
-Hacer tutorial paso por paso del que no lo tenga completado
-Mayor numero de usuarios y validacion de datos
